@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hypertension in Pregnancy - HGAL Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #121212; /* Deep Charcoal Base */
+            background-image: linear-gradient(180deg, #121212 0%, #1e1e24 100%);
+            color: #e0e0e0; /* Off-white for high contrast */
+            font-family: 'Merriweather', serif;
+            font-size: 20px; /* Base size for mobile, scales up for desktop */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            width: 0%;
+            border-radius: 0 4px 4px 0;
+            transition: width 0.1s ease;
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .container {
+            max-width: 800px; /* Optimal reading width */
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+        }
+
+        /* --- TYPOGRAPHY & ELEMENTS --- */
+        h1, h2, h3 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            margin-bottom: 1.5em;
+            color: #d1d1d1;
+        }
+
+        /* Highlighted terms */
+        strong {
+            color: #81d4fa; /* Soft blue accent */
+            font-weight: 700;
+        }
+
+        /* Emphasized concepts */
+        em {
+            color: #ffcc80; /* Soft orange accent */
+        }
+
+        /* Lists */
+        ul {
+            margin-bottom: 1.5em;
+            padding-left: 1em;
+            list-style: none; /* Custom bullets */
+        }
+
+        li {
+            margin-bottom: 0.8em;
+            position: relative;
+            padding-left: 1.5em;
+        }
+
+        li::before {
+            content: "•";
+            color: #81d4fa;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+
+        /* --- LOGO --- */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 20px;
+        }
+
+        .logo-img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));
+        }
+
+        /* --- ANIMATION (The "Pop" Effect) --- */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- VIP SECTION & BUTTON --- */
+        .vip-container {
+            margin-top: 3em;
+            text-align: center;
+            border-top: 1px dashed #333;
+            padding-top: 2em;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-family: 'Poppins', sans-serif; /* Clean sans-serif for button */
+            font-weight: 600;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: pulse-animation 2s infinite;
+        }
+
+        .cta-button:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(118, 75, 162, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(118, 75, 162, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(118, 75, 162, 0); }
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (min-width: 768px) {
+            body {
+                font-size: 26px; /* Request size */
+            }
+            .container {
+                padding: 60px 40px 150px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-container reveal-text">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo-img">
+        </div>
+
+        <!-- Lecture Content -->
+        
+        <div class="content-flow">
+            <p class="reveal-text">Welcome to this lecture! Right now, we shall dive into a very serious but fascinating topic in obstetrics: <strong>Hypertensive Disorders in Pregnancy</strong>. 🩺</p>
+            
+            <p class="reveal-text">Imagine the body’s blood vessels are like a system of garden hoses. Usually, the water flows smoothly. But sometimes, the pressure builds up too high, and that can cause problems for the gardener (the mother) and the delicate plants (the baby). That’s what we are looking at.</p>
+
+            <p class="reveal-text">Did you know that these disorders happen in about <strong>12% to 22%</strong> of all pregnancies? That’s quite a lot! It’s a major issue because it causes serious illness and even death for both the mom and the baby. In fact, in the United States, high blood pressure is responsible for roughly <strong>20% of maternal deaths</strong>. 📉</p>
+
+            <p class="reveal-text">The tricky part? We still don’t know the <em>exact</em> cause of why this happens. It remains a medical mystery.</p>
+
+            <p class="reveal-text">When we talk about hypertension in pregnancy, we classify it into a few buckets: <strong>Chronic Hypertension</strong>, <strong>Gestational Hypertension</strong>, <strong>Preeclampsia</strong>, and <strong>Eclampsia</strong>.</p>
+
+            <h2 class="reveal-text">Pathophysiology: What’s Going On Inside? 🔍</h2>
+
+            <p class="reveal-text">Now, let’s get under the hood and see what’s actually happening in the body. The main villain here is something called <strong>Maternal Vasospasm</strong>. 💢</p>
+
+            <p class="reveal-text">"Vasospasm" is just a fancy word for the blood vessels clamping down tight. This constriction is the main problem in preeclampsia and gestational hypertension. But why does this happen? Scientists have a few theories.</p>
+
+            <h3 class="reveal-text">1. Vascular Changes 🩸</h3>
+            <p class="reveal-text">Think about the blood vessels in the uterus (the womb). Normally, during pregnancy, the vessels change. They lose some of their muscle and become wide, low-pressure pipes to flood the baby with blood. 🌊</p>
+            <p class="reveal-text">But in cases of preeclampsia or when the baby isn't growing well (Intrauterine Fetal Growth Restriction), this change <strong>fails to happen</strong> properly. The vessels stay tight, creating a high-pressure system. Plus, there is actual damage to the inner lining of the vessels (the endothelium).</p>
+
+            <h3 class="reveal-text">2. Hemostatic Changes 🩹</h3>
+            <p class="reveal-text">Next, let’s look at the blood clotting system. In preeclampsia, the platelets (the tiny cells that stop bleeding) get activated and used up too quickly. 📉</p>
+            <p class="reveal-text">We also see markers of damage. A substance called <strong>fibronectin</strong> goes up, while <strong>antithrombin III</strong> goes down. When antithrombin III is low, it allows tiny little clots (microthrombi) to form. This damage makes the vessels clamp down even more!</p>
+
+            <h3 class="reveal-text">3. Changes in Prostanoids ⚖️</h3>
+            <p class="reveal-text">This is a balancing act. Imagine a seesaw.</p>
+            <p class="reveal-text">On one side, you have <strong>Prostacyclin (PGI2)</strong>—this guy helps vessels relax (vasodilation) and stops clots. <br>On the other side, you have <strong>Thromboxane (TXA2)</strong>—this guy tightens vessels (vasoconstriction) and makes clots.</p>
+            <p class="reveal-text">In a healthy pregnancy, the "Relaxer" (PGI2) is winning. But in preeclampsia? The balance shifts. The "Tightener" (TXA2) takes over, causing the vessels to constrict. 😖</p>
+
+            <h3 class="reveal-text">4. Endothelium-Derived Factors 🧪</h3>
+            <p class="reveal-text">There is a gas called <strong>Nitric Oxide</strong>. It is a very powerful vessel relaxer. In patients with preeclampsia, they have <em>less</em> Nitric Oxide. Without enough of this relaxer, the vessels tighten up.</p>
+
+            <h3 class="reveal-text">5. Free Radicals and Antioxidants 💥</h3>
+            <p class="reveal-text">Finally, we have "Lipid Peroxides" and "Free Radicals." Think of these as tiny molecular vandals that damage cells. They are increased in preeclampsia. At the same time, the "police force" (Antioxidants) is decreased. This allows more damage to the vessels.</p>
+
+            <p class="reveal-text">Okay, let's now move on to... how these five mechanisms actually hurt the body.</p>
+
+            <h2 class="reveal-text">The Domino Effect on the Body 🏥</h2>
+
+            <p class="reveal-text">Because of that vasospasm (tightening) we just talked about, almost every organ system can be hit. Let’s break it down system by system.</p>
+
+            <h3 class="reveal-text">❤️ Cardiovascular Effects</h3>
+            <p class="reveal-text">The blood pressure goes up because the vessels are tight (vasoconstriction) and the heart is pumping harder (increased cardiac output).</p>
+
+            <h3 class="reveal-text">🩸 Hematologic (Blood) Effects</h3>
+            <p class="reveal-text">The actual volume of plasma (the liquid part of blood) shrinks. This is dangerous because if the mother bleeds, she can go into shock very fast. We see the hematocrit numbers go up because the blood is "thicker."</p>
+            <p class="reveal-text">Also, because platelets are being destroyed, she might develop a serious clotting disorder called <strong>DIC (Disseminated Intravascular Coagulation)</strong>. If the liver gets involved, it makes this clotting problem even worse. Fluid starts leaking out of the vessels into the tissues (third spacing) because the pressure is high and the proteins keeping the fluid in are low.</p>
+
+            <h3 class="reveal-text">🚽 Renal (Kidney) Effects</h3>
+            <p class="reveal-text">The kidneys take a hit. The filtration rate drops, so we see creatinine levels in the blood rise. 📈</p>
+            <p class="reveal-text">A classic sign is <strong>Proteinuria</strong>. This means protein is leaking into the urine (more than 300 mg in 24 hours). Why? Because the kidney vessels get damaged (glomerular endotheliosis). Uric acid also stops being filtered out, so high uric acid levels are a red flag that the disease is getting worse.</p>
+
+            <h3 class="reveal-text">🧠 Neurologic Effects</h3>
+            <p class="reveal-text">The brain gets irritable. We see hyperreflexia (jumpy reflexes). In severe cases, this irritation leads to grand mal seizures—that is when it becomes <strong>Eclampsia</strong>. ⚡</p>
+
+            <h3 class="reveal-text">🫁 Pulmonary (Lung) Effects</h3>
+            <p class="reveal-text">Fluid can build up in the lungs (Pulmonary Edema). This happens because the heart is struggling, the vessels are leaky, or maybe she was given too much IV fluid.</p>
+
+            <h3 class="reveal-text">👶 Fetal Effects</h3>
+            <p class="reveal-text">Now, what about the baby? Because the mother’s vessels are clamped shut, the placenta doesn't get enough blood.</p>
+            <p class="reveal-text">This leads to:</p>
+            <ul>
+                <li class="reveal-text"><strong>Intrauterine Growth Restriction (IUGR):</strong> The baby doesn't grow properly.</li>
+                <li class="reveal-text"><strong>Oligohydramnios:</strong> Low amniotic fluid levels.</li>
+                <li class="reveal-text"><strong>Placental Abruption:</strong> The placenta might peel away from the wall of the uterus too early.</li>
+            </ul>
+            <p class="reveal-text">During labor, the placenta might fail to give the baby enough oxygen (hypoxia), leading to distress. We might see a bad heart rate pattern on the monitor, forcing a C-section to save the baby.</p>
+
+            <p class="reveal-text">Let’s now dive into a specific type of high blood pressure...</p>
+
+            <h2 class="reveal-text">Chronic Hypertension 🕰️</h2>
+
+            <p class="reveal-text">What if the mom had high blood pressure <em>before</em> she got pregnant? That is Chronic Hypertension.</p>
+            <p class="reveal-text">By definition, this is hypertension present <strong>before the 20th week</strong> of pregnancy, or even before she conceived. The big risk here is that she might develop "Superimposed Preeclampsia" later on, which is hard to diagnose but very dangerous. ⚠️</p>
+            <p class="reveal-text">How do we know if she has superimposed preeclampsia? Watch for sudden protein in the urine (proteinuria) or if her blood pressure suddenly gets much worse.</p>
+
+            <p class="reveal-text">We categorize the blood pressure (BP) like this:</p>
+            <ul>
+                <li class="reveal-text"><strong>Mild Hypertension:</strong> Systolic 140–180 or Diastolic 90–100 mmHg.</li>
+                <li class="reveal-text"><strong>Severe Hypertension:</strong> Systolic ≥ 180 or Diastolic ≥ 100 mmHg.</li>
+            </ul>
+
+            <h2 class="reveal-text">Management of Chronic Hypertension 💊</h2>
+
+            <p class="reveal-text">So, how do we treat these mothers? We have to be like hawk-eyed guards. 👀</p>
+            <p class="reveal-text">We closely monitor her BP and watch for those signs of preeclampsia we talked about. We also check the baby frequently to make sure they are growing.</p>
+
+            <p class="reveal-text"><strong>Here is a crucial rule about medication:</strong> We generally do NOT give blood pressure meds unless the BP is very high—specifically, Systolic 150-160 or Diastolic 100-110 mmHg. 💊</p>
+            <p class="reveal-text">If we <em>do</em> give meds, we continue what she was taking before, with one major exception: <strong>NO ACE Inhibitors</strong>. 🚫 These drugs can cause kidney damage and structural defects in the baby.</p>
+            <p class="reveal-text">What about diuretics (water pills)? In the past, doctors said "stop them." But now, if a patient was already on diuretics before pregnancy, we usually let them continue.</p>
+            <p class="reveal-text">Next, we’ll look at testing. Once she hits 32 weeks, we start serious fetal testing—using ultrasounds to check growth and non-stress tests to check the heart rate.</p>
+
+            <p class="reveal-text">At this point, it’s important to consider the risks if things go wrong...</p>
+
+            <h3 class="reveal-text">Complications of Chronic Hypertension ⚠️</h3>
+            <p class="reveal-text">If not managed well, it can lead to:</p>
+            <ul>
+                <li class="reveal-text">Superimposed preeclampsia</li>
+                <li class="reveal-text">Intrauterine fetal growth restriction (IUGR) - baby is too small</li>
+                <li class="reveal-text">Placental abruption - placenta detaches</li>
+                <li class="reveal-text">Stillbirth - a tragic loss</li>
+            </ul>
+
+            <p class="reveal-text">Okay, let’s now move on to a different scenario. We talked about high blood pressure <em>before</em> pregnancy, but what if it only shows up <em>during</em> the pregnancy?</p>
+
+            <h2 class="reveal-text">Gestational Hypertension 🤰</h2>
+
+            <p class="reveal-text">If a mother develops high blood pressure <strong>after 20 weeks</strong> of gestation, but she does <strong>NOT</strong> have protein in her urine (absence of proteinuria), and her BP goes back to normal after she delivers the baby, we call this <strong>Gestational Hypertension</strong>.</p>
+            <p class="reveal-text">This happens in about <strong>5% to 10%</strong> of pregnancies that make it past the first trimester. If she is carrying twins or triplets (multiple gestations), that risk jumps up to a whopping <strong>30%</strong>! And this risk is there regardless of how many babies she has had before (parity).</p>
+            
+            <p class="reveal-text">The danger to the mother depends on how high the BP goes and how long it stays high. Here is a scary statistic: Approximately <strong>25%</strong> of women who start with gestational hypertension will go on to develop superimposed preeclampsia or eclampsia.</p>
+
+            <p class="reveal-text"><strong>A tricky diagnosis:</strong> Sometimes, a patient comes to us very late in pregnancy with high blood pressure. It is often difficult to tell if it is just gestational hypertension or preeclampsia. In these cases, it is always wise to play it safe—assume it is preeclampsia and treat it accordingly. 🛡️</p>
+
+            <h3 class="reveal-text">Diagnosis & Causes</h3>
+            <p class="reveal-text">To officially diagnose Gestational Hypertension, we look for:</p>
+            <ul>
+                <li class="reveal-text">Persistent BP elevation <strong>≥ 140/90 mmHg</strong> in the third trimester.</li>
+                <li class="reveal-text">NO evidence of preeclampsia (so, no protein in the urine).</li>
+            </ul>
+            <p class="reveal-text">Why does this happen? It probably represents an "exaggerated physiologic response" of the mother's cardiovascular system to the pregnancy. The good news is that it is rarely associated with bad outcomes for the mom or baby (unless it progresses to preeclampsia).</p>
+
+            <p class="reveal-text">Now that we understand the "mild" version, let’s talk about the heavy hitters...</p>
+
+            <h2 class="reveal-text">Preeclampsia and Eclampsia ⛈️</h2>
+
+            <p class="reveal-text"><strong>Preeclampsia</strong> is when that high blood pressure after 20 weeks is joined by <strong>Proteinuria</strong> (protein in urine) and <strong>Edema</strong> (swelling). 💧 Note that if a woman has "Gestational Trophoblastic Disease," this can actually happen even earlier than 20 weeks.</p>
+
+            <h3 class="reveal-text">What is Eclampsia? ⚡</h3>
+            <p class="reveal-text">Eclampsia is the next terrifying step. It is defined as the presence of <strong>convulsions (grand mal seizures)</strong> in a woman with preeclampsia, provided those seizures aren't caused by some other brain issue. Eclampsia occurs in about <strong>0.5% to 4%</strong> of patients with preeclampsia.</p>
+
+            <h3 class="reveal-text">Who is at Risk? 🚩</h3>
+            <p class="reveal-text">Certain women are more likely to develop preeclampsia. Let's list the risk factors:</p>
+            <ul>
+                <li class="reveal-text"><strong>Nulliparity:</strong> Never having given birth before.</li>
+                <li class="reveal-text"><strong>Multifetal gestation:</strong> Twins, triplets, etc.</li>
+                <li class="reveal-text"><strong>Maternal age:</strong> Being over 35 years old.</li>
+                <li class="reveal-text"><strong>History:</strong> Having preeclampsia in a previous pregnancy.</li>
+                <li class="reveal-text"><strong>Chronic Hypertension:</strong> Having high BP before pregnancy.</li>
+                <li class="reveal-text"><strong>Pregestational Diabetes:</strong> Having diabetes before pregnancy.</li>
+                <li class="reveal-text"><strong>Health Issues:</strong> Vascular/connective tissue disorders, Nephropathy (kidney disease), Antiphospholipid syndrome.</li>
+                <li class="reveal-text"><strong>Obesity:</strong> Being significantly overweight.</li>
+                <li class="reveal-text"><strong>Race:</strong> African-American race is a risk factor.</li>
+            </ul>
+
+            <h3 class="reveal-text">Criteria for Diagnosis 📝</h3>
+            <p class="reveal-text">To confirm preeclampsia, we need two things:</p>
+            <ol style="margin-left: 20px; color: #d1d1d1;">
+                <li class="reveal-text"><strong>BP ≥ 140/90 mmHg</strong> after 20 weeks in a woman who previously had normal BP.</li>
+                <li class="reveal-text"><strong>Proteinuria:</strong> This is defined as excreting <strong>0.3 g</strong> or more of protein in a 24-hour urine collection.</li>
+            </ol>
+
+            <p class="reveal-text">Let’s now dive into the most dangerous form...</p>
+
+            <h2 class="reveal-text">Severe Preeclampsia 🚨</h2>
+            <p class="reveal-text">When preeclampsia becomes "severe," it is an immediate indication for delivery. We don't care about the gestational age or maturity of the baby at this point—saving the mother is the priority. 🏥</p>
+
+            <h3 class="reveal-text">Clinical Manifestations (The Warning Signs)</h3>
+            <p class="reveal-text">How do we know it has become severe? Look for these signs:</p>
+            <ul>
+                <li class="reveal-text"><strong>Blood Pressure:</strong> ≥ 160/110 mmHg on two occasions at least 6 hours apart (while on bed rest).</li>
+                <li class="reveal-text"><strong>Marked Proteinuria:</strong> Generally ≥ 5g per 24 hours, or 3+ on two dipsticks taken 4 hours apart.</li>
+                <li class="reveal-text"><strong>Oliguria:</strong> Urinating less than 500 mL in 24 hours (kidneys are failing).</li>
+                <li class="reveal-text"><strong>Brain/Eye Issues:</strong> Headaches and "scotomata" (seeing spots before the eyes). 👀</li>
+                <li class="reveal-text"><strong>Lungs:</strong> Pulmonary edema (fluid in lungs) or cyanosis (turning blue).</li>
+                <li class="reveal-text"><strong>Pain:</strong> Epigastric or Right-Upper-Quadrant pain. This is likely caused by bleeding in the liver (subcapsular hepatic hemorrhage) or stretching of the liver's capsule (Glisson capsule).</li>
+                <li class="reveal-text"><strong>Hepatic Dysfunction:</strong> Evidence that the liver isn't working right.</li>
+                <li class="reveal-text"><strong>Thrombocytopenia:</strong> Low platelet count.</li>
+                <li class="reveal-text"><strong>IUGR:</strong> The baby stops growing properly.</li>
+            </ul>
+
+            <p class="reveal-text">Next, let's look at how we monitor these patients...</p>
+
+            <h2 class="reveal-text">Observations and Investigations 🔬</h2>
+
+            <p class="reveal-text">If a mother has severe preeclampsia, we have to watch her like a hawk.</p>
+            <h3 class="reveal-text">Maternal Monitoring 👩</h3>
+            <ul>
+                <li class="reveal-text"><strong>Blood Pressure:</strong> Measure every 15–20 minutes! Initially, use a manual mercury sphygmomanometer because automated machines can sometimes underestimate the pressure.</li>
+                <li class="reveal-text"><strong>Oxygen:</strong> Monitor oxygen saturation continuously.</li>
+                <li class="reveal-text"><strong>Urine:</strong> Measure output <em>hourly</em>.</li>
+                <li class="reveal-text"><strong>Labs:</strong> Check Urea, Electrolytes, Full Blood Count, Liver Function, and Coagulation screen at least every 24 hours (or more often if needed).</li>
+            </ul>
+
+            <h3 class="reveal-text">Fetal Monitoring 👶</h3>
+            <ul>
+                <li class="reveal-text"><strong>Ultrasound:</strong> Do a biophysical assessment to check maturity and estimate size.</li>
+                <li class="reveal-text"><strong>CTG:</strong> Continuous Cardiotocography to monitor the baby's heart rate.</li>
+            </ul>
+
+            <h2 class="reveal-text">Management of Preeclampsia & Eclampsia 🛡️</h2>
+
+            <p class="reveal-text">This is the critical part: Treatment.</p>
+
+            <h3 class="reveal-text">1. Magnesium Sulphate (The Seizure Stopper)</h3>
+            <p class="reveal-text">This drug is a lifesaver. It reduces the risk of eclampsia (seizures) by around <strong>half</strong>! 📉</p>
+            <p class="reveal-text"><strong>How do we give it?</strong></p>
+            <ul>
+                <li class="reveal-text">First, get IV access immediately.</li>
+                <li class="reveal-text">Give a <strong>Loading Dose:</strong> 4g of magnesium sulphate over 5–10 minutes.</li>
+                <li class="reveal-text">Follow with a <strong>Maintenance Infusion:</strong> 1g per hour.</li>
+            </ul>
+            <p class="reveal-text"><strong>When do we stop?</strong> Continue this until 24 hours <em>after</em> the last seizure or delivery.</p>
+            <p class="reveal-text"><strong>Safety Checks:</strong> We must stop if deep tendon reflexes disappear (check hourly) or if the respiratory rate drops to 14 breaths per minute or less. If fits happen again, we can give more magnesium or use Diazepam.</p>
+
+            <h3 class="reveal-text">2. Hypertensive Therapy</h3>
+            <p class="reveal-text">To lower the blood pressure, our choice is <strong>Hydralazine</strong>. We give 5mg over 15 minutes and can repeat it (up to a max of 20mg). A second-line option is a <strong>Labetalol</strong> infusion.</p>
+
+            <h3 class="reveal-text">3. Fluid Balance</h3>
+            <p class="reveal-text">Be very careful! Fluid overload can happen easily, leading to pulmonary edema (fluid in lungs). Use standard fluid regimes and monitor closely. A CVP line might be needed to help guide us.</p>
+
+            <h3 class="reveal-text">4. Delivery (The Cure) 🏁</h3>
+            <p class="reveal-text">Ultimately, <strong>delivery is the only effective treatment</strong> for preeclampsia.</p>
+            <ul>
+                <li class="reveal-text"><strong>Severe Preeclampsia:</strong> Timing depends on how fast the mom is getting worse and how mature the baby is.</li>
+                <li class="reveal-text"><strong>Eclampsia (Seizures):</strong> If a seizure has occurred and the baby is alive, we must expedite delivery! This is often done by Caesarean section. However, if the cervix is favorable (ready), induction of labor might still be an option, especially in women who have given birth before (parous women).</li>
+            </ul>
+            <p class="reveal-text">Don't forget blood clots! Depending on her coagulation status, we should consider prophylaxis for DVT (Deep Vein Thrombosis) and give her compression stockings.</p>
+
+            <h3 class="reveal-text">Prognosis: What Happens After? 🌈</h3>
+            <p class="reveal-text">Here is the good news: Preeclampsia and its complications <strong>always resolve after delivery</strong> (except for strokes/CVA). How do we know she is getting better? <strong>Diuresis</strong>. If she starts peeing a lot (> 4 Liters/day), that is the most accurate sign of resolution.</p>
+            <p class="reveal-text">For the baby, the prognosis largely depends on the gestational age at delivery and any problems related to being born premature.</p>
+
+            <p class="reveal-text">And that brings us to the end of our journey through Hypertensive Disorders. It’s a lot to take in, but understanding this saves lives!</p>
+
+            <!-- VIP Continuous Flow -->
+            <p class="reveal-text" style="margin-top: 3em;">
+                Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000). For more details click below 👇
+            </p>
+
+            <div class="vip-container reveal-text" style="border: none; padding-top: 0; margin-top: 0;">
+                <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="cta-button">Click Here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- SCROLL PROGRESS BAR ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // --- INTERSECTION OBSERVER FOR POP ANIMATION ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.reveal-text');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+  </html>
